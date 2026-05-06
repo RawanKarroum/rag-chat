@@ -8,10 +8,10 @@ from pydantic import BaseModel
 
 load_dotenv()
 
-from services.chat import answer_question
-from services.chunking import chunk_text, extract_text_from_upload
-from services.embeddings import embed_texts
-from services.vectorstore import add_document_chunks, search_relevant_chunks
+from app.services.chat import answer_question
+from app.services.chunking import chunk_text, extract_text_from_upload
+from app.services.embeddings import embed_texts
+from app.services.vectorstore import add_document_chunks, search_relevant_chunks
 
 if not os.getenv("OPENAI_API_KEY"):
     raise RuntimeError("OPENAI_API_KEY is not set. Add it to your environment or .env file.")

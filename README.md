@@ -3,13 +3,42 @@
 This project provides:
 - `POST /upload` to upload and index a document into ChromaDB.
 - `POST /chat` to ask questions with retrieval-augmented generation (RAG).
-- A simple Vue frontend with one button for upload and one button for chat.
+- A simple Vue frontend with one section for upload and one section for chat.
+
+## Project layout
+
+```
+rag-chat/
+├── README.md
+├── backend/
+│   ├── .env, .env.example
+│   ├── requirements.txt
+│   ├── chroma_data/
+│   └── app/
+│       ├── main.py
+│       └── services/
+│           ├── chat.py
+│           ├── chunking.py
+│           ├── embeddings.py
+│           └── vectorstore.py
+└── frontend/
+    ├── index.html, package.json, vite.config.js
+    └── src/
+        ├── main.js
+        ├── style.css
+        ├── App.vue
+        ├── api/client.js
+        └── components/
+            ├── DocumentUpload.vue
+            └── ChatBox.vue
+```
 
 ## 1) Setup backend
 
 ```bash
+cd backend
 python -m venv .venv
-.venv\Scripts\activate
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
@@ -19,25 +48,25 @@ Create `.env` from `.env.example` and set your key:
 OPENAI_API_KEY=your_openai_api_key_here
 ```
 
-Run the API:
+Run the API from the `backend/` folder:
 
 ```bash
-uvicorn main:app --reload
+uvicorn app.main:app --reload
 ```
 
 API will be on `http://127.0.0.1:8000`.
 
 ## 2) Run frontend
 
-From the project root, serve the `frontend` folder:
-
 ```bash
-python -m http.server 5173 --directory frontend
+cd frontend
+npm install
+npm run dev
 ```
 
-Then open `http://127.0.0.1:5173`.
+Then open `http://127.0.0.1:5173`. Vite proxies `/api/*` calls to the backend on port 8000.
 
 ## Notes
 
-- Chroma data persists in `./chroma_data`.
+- Chroma data persists in `backend/chroma_data/`.
 - Supported file types right now: `.pdf`, `.txt`, `.md`, `.csv`, `.json`.
