@@ -1,0 +1,32 @@
+[
+  {
+    "name": "purpose",
+    "question": "What is CIBC's purpose?",
+    "expect_keywords": ["help make your ambition a reality"],
+    "expect_sources": true
+  },
+  {
+    "name": "employees",
+    "question": "How many employees does CIBC have?",
+    "expect_keywords": ["50,000"],
+    "expect_sources": true
+  },
+  {
+    "name": "reported_net_income_2025",
+    "question": "What was CIBC's reported net income in 2025?",
+    "expect_keywords": ["8.5"],
+    "expect_sources": true
+  },
+  {
+    "name": "cet1_ratio",
+    "question": "What is CIBC's Common Equity Tier 1 (CET1) ratio?",
+    "expect_keywords": ["13.3"],
+    "expect_sources": true
+  },
+  {
+    "name": "unanswerable",
+    "question": "What is the CEO's favorite color?",
+    "expect_unanswerable": true,
+    "expect_sources": false
+  }
+]
